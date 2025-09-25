@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Toko Handphone</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div id="login-container" class="container">
+        <div class="login-box">
+            <form id="login-form">
+                <h2>Login</h2>
+                <div class="input-group">
+                    <label for="login-username">Username</label>
+                    <input type="text" id="login-username" required>
+                </div>
+                <div class="input-group">
+                    <label for="login-password">Password</label>
+                    <input type="password" id="login-password" required>
+                </div>
+                <button type="submit" class="primary-btn">Login</button>
+                <p class="switch-form">Belum punya akun? <a href="#" id="show-register">Daftar di sini</a></p>
+            </form>
+            <form id="register-form" style="display: none;">
+                <h2>Daftar Akun Baru</h2>
+                <div class="input-group">
+                    <label for="register-username">Username</label>
+                    <input type="text" id="register-username" required>
+                </div>
+                <div class="input-group">
+                    <label for="register-password">Password</label>
+                    <input type="password" id="register-password" required>
+                </div>
+                <button type="submit" class="primary-btn">Daftar</button>
+                <p class="switch-form">Sudah punya akun? <a href="#" id="show-login">Login di sini</a></p>
+            </form>
+        </div>
+    </div>
+
+    <div id="shop-container" style="display: none;">
+        <header>
+            <h1>Toko Handphone</h1>
+            <div class="header-right">
+                <span id="user-status"></span>
+                <div class="cart-icon" onclick="toggleCart()">
+                    <span>Keranjang (<span id="cart-count">0</span>)</span>
+                </div>
+            </div>
+        </header>
+        <main>
+            <div class="search-container">
+                <input type="text" id="search-bar" placeholder="Cari handphone...">
+            </div>
+            <div id="product-list" class="product-container"></div>
+        </main>
+    </div>
+
+    <div id="admin-container" class="admin-dashboard" style="display: none;">
+        <header>
+            <h1>Admin Panel</h1>
+            <span id="admin-user-status"></span>
+        </header>
+        <main>
+            <div class="admin-section">
+                <h2>Tambah Produk Baru</h2>
+                <form id="add-product-form" class="admin-form">
+                    <input type="text" id="product-name" placeholder="Nama Produk" required>
+                    <input type="number" id="product-price" placeholder="Harga" required>
+                    <input type="url" id="product-image" placeholder="URL Gambar" required>
+                    <button type="submit" class="primary-btn">Tambah Produk</button>
+                </form>
+            </div>
+            <div class="admin-section">
+                <h2>Daftar Produk</h2>
+                <div id="admin-product-list"></div>
+            </div>
+        </main>
+    </div>
+
+    <div id="cart-modal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="toggleCart()">&times;</span>
+            <h2>Keranjang Belanja</h2>
+            <div id="cart-items"></div>
+            <p>Total: Rp<span id="total-price">0</span></p>
+            <button onclick="checkout()" class="primary-btn">Checkout</button>
+        </div>
+    </div>
+
+    <div id="checkout-page" class="checkout-container" style="display: none;">
+        <h2>Checkout</h2>
+        <form id="checkout-form">
+            <label for="name">Nama:</label>
+            <input type="text" id="name" required>
+            <label for="address">Alamat:</label>
+            <input type="text" id="address" required>
+            <button type="submit" class="primary-btn">Bayar Sekarang</button>
+        </form>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
